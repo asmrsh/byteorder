@@ -5,7 +5,6 @@ import re
 import subprocess
 import sys
 import tempfile
-import textwrap
 
 
 def strip_debug(source: str) -> str:
@@ -49,9 +48,7 @@ def main() -> None:
         raise SystemExit(f"{package}: unresolved symbols {sorted(remaining)}")
     api = pathlib.Path("include", package, "api.inc").read_text()
     contracts = dict(re.findall(r"^\.extern[ \t]+(\w+)[ \t]+#[ \t]+(in: .+)$", api, re.M))
-    global_declaration = re.compile(r"^[ \t]*\.globl[ \t]+(\w+)\n", re.M)
-    declared = global_declaration.findall(source)
-    exports = set(declared)
+    exports = set(re.findall(r"^[ \t]*\.globl[ \t]+(\w+)$", source, re.M))
     if exports != contracts.keys():
         raise SystemExit(f"{package}: API differs from exported symbols {sorted(exports ^ contracts.keys())}")
     c_header = pathlib.Path("include", package, f"{package}.h").read_text()
@@ -60,23 +57,20 @@ def main() -> None:
         raise SystemExit(f"{package}: C prototypes differ from exported symbols {sorted(exports ^ prototypes)}")
     for symbol, contract in contracts.items():
         source = source.replace(f"\n{symbol}:\n", f"\n{symbol}: # asmr-api: {contract}\n")
-    # Keep the API scanner's declarations visible while factoring the ELF directives.
-    source = global_declaration.sub("", source)
     header = (
         f"# Generated from reference/ with tools/export.sh.\n"
         "# The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.\n"
         "# SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)\n"
     )
     header += pathlib.Path("tools/byteorder-functions.inc.in").read_text() + "\n"
-    lines = textwrap.wrap(", ".join(declared), width=77, break_long_words=False, break_on_hyphens=False)
-    header += "".join(f"    .globl {line.removesuffix(',')}\n" for line in lines) + "\n"
     destination = pathlib.Path(destination)
     with tempfile.TemporaryDirectory(prefix=".import-", dir=destination.parent) as directory:
         candidate = pathlib.Path(directory) / destination.name
         candidate.write_text(header + source)
+        command = [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate, "--net-positive"]
+        subprocess.run([*command, "--globals", "--only-rule", "globl_list"], check=True)
         subprocess.run(
-            [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate,
-             "--local", "--net-positive", "--only-rule", "bo_function", "--only-rule", "bo_return"],
+            [*command, "--local", "--only-rule", "bo_function", "--only-rule", "bo_return"],
             check=True,
         )
         candidate.replace(destination)

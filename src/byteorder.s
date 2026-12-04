@@ -16,13 +16,12 @@
     .cfi_endproc
 .endm
 
-    .globl byteorder_read_be16, byteorder_read_be32, byteorder_read_be64
-    .globl byteorder_read_le16, byteorder_read_le32, byteorder_read_le64
-    .globl byteorder_write_be16, byteorder_write_be32, byteorder_write_be64
-    .globl byteorder_write_le16, byteorder_write_le32, byteorder_write_le64
-
     .att_syntax
     .file	"byteorder_reference.8e294e5c0074b24f-cgu.0"
+.globl byteorder_read_be16, byteorder_read_be32, byteorder_read_be64, byteorder_read_le16
+.globl byteorder_read_le32, byteorder_read_le64, byteorder_write_be16, byteorder_write_be32
+.globl byteorder_write_be64, byteorder_write_le16, byteorder_write_le32, byteorder_write_le64
+
     bo_function byteorder_read_be16
 byteorder_read_be16: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
