@@ -2,6 +2,10 @@
 #define BYTEORDER_H
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Each pointer must address the width of the integer in accessible bytes.
  * Unaligned input and output are supported. */
 uint16_t byteorder_read_be16(const uint8_t *input);
@@ -16,4 +20,8 @@ uint64_t byteorder_read_be64(const uint8_t *input);
 void byteorder_write_be64(uint8_t *out, uint64_t value);
 uint64_t byteorder_read_le64(const uint8_t *input);
 void byteorder_write_le64(uint8_t *out, uint64_t value);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

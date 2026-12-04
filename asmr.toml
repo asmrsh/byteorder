@@ -13,3 +13,7 @@ license = "Unlicense OR MIT"
 repository = "https://github.com/asmrsh/byteorder"
 
 [dependencies]
+
+[reuse]
+code_fingerprints = true
+split_local_sections = true

@@ -7,8 +7,7 @@
     .globl	byteorder_read_be16
     .p2align	4
     .type	byteorder_read_be16,@function
-byteorder_read_be16:
-.Lfunc_begin0:
+byteorder_read_be16: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movzwl	(%rdi), %eax
     rolw	$8, %ax
@@ -21,8 +20,7 @@ byteorder_read_be16:
     .globl	byteorder_read_be32
     .p2align	4
     .type	byteorder_read_be32,@function
-byteorder_read_be32:
-.Lfunc_begin1:
+byteorder_read_be32: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movl	(%rdi), %eax
     bswapl	%eax
@@ -35,8 +33,7 @@ byteorder_read_be32:
     .globl	byteorder_read_be64
     .p2align	4
     .type	byteorder_read_be64,@function
-byteorder_read_be64:
-.Lfunc_begin2:
+byteorder_read_be64: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movq	(%rdi), %rax
     bswapq	%rax
@@ -49,8 +46,7 @@ byteorder_read_be64:
     .globl	byteorder_read_le16
     .p2align	4
     .type	byteorder_read_le16,@function
-byteorder_read_le16:
-.Lfunc_begin3:
+byteorder_read_le16: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movzwl	(%rdi), %eax
     retq
@@ -62,8 +58,7 @@ byteorder_read_le16:
     .globl	byteorder_read_le32
     .p2align	4
     .type	byteorder_read_le32,@function
-byteorder_read_le32:
-.Lfunc_begin4:
+byteorder_read_le32: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movl	(%rdi), %eax
     retq
@@ -75,8 +70,7 @@ byteorder_read_le32:
     .globl	byteorder_read_le64
     .p2align	4
     .type	byteorder_read_le64,@function
-byteorder_read_le64:
-.Lfunc_begin5:
+byteorder_read_le64: # asmr-api: in: rdi | clobber: rax | ret: rax
     .cfi_startproc
     movq	(%rdi), %rax
     retq
@@ -88,8 +82,7 @@ byteorder_read_le64:
     .globl	byteorder_write_be16
     .p2align	4
     .type	byteorder_write_be16,@function
-byteorder_write_be16:
-.Lfunc_begin6:
+byteorder_write_be16: # asmr-api: in: rdi, rsi | clobber: rsi | ret: void
     .cfi_startproc
     rolw	$8, %si
     movw	%si, (%rdi)
@@ -102,8 +95,7 @@ byteorder_write_be16:
     .globl	byteorder_write_be32
     .p2align	4
     .type	byteorder_write_be32,@function
-byteorder_write_be32:
-.Lfunc_begin7:
+byteorder_write_be32: # asmr-api: in: rdi, rsi | clobber: rsi | ret: void
     .cfi_startproc
     bswapl	%esi
     movl	%esi, (%rdi)
@@ -116,8 +108,7 @@ byteorder_write_be32:
     .globl	byteorder_write_be64
     .p2align	4
     .type	byteorder_write_be64,@function
-byteorder_write_be64:
-.Lfunc_begin8:
+byteorder_write_be64: # asmr-api: in: rdi, rsi | clobber: rsi | ret: void
     .cfi_startproc
     bswapq	%rsi
     movq	%rsi, (%rdi)
@@ -130,8 +121,7 @@ byteorder_write_be64:
     .globl	byteorder_write_le16
     .p2align	4
     .type	byteorder_write_le16,@function
-byteorder_write_le16:
-.Lfunc_begin9:
+byteorder_write_le16: # asmr-api: in: rdi, rsi | clobber: none | ret: void
     .cfi_startproc
     movw	%si, (%rdi)
     retq
@@ -143,8 +133,7 @@ byteorder_write_le16:
     .globl	byteorder_write_le32
     .p2align	4
     .type	byteorder_write_le32,@function
-byteorder_write_le32:
-.Lfunc_begin10:
+byteorder_write_le32: # asmr-api: in: rdi, rsi | clobber: none | ret: void
     .cfi_startproc
     movl	%esi, (%rdi)
     retq
@@ -156,8 +145,7 @@ byteorder_write_le32:
     .globl	byteorder_write_le64
     .p2align	4
     .type	byteorder_write_le64,@function
-byteorder_write_le64:
-.Lfunc_begin11:
+byteorder_write_le64: # asmr-api: in: rdi, rsi | clobber: none | ret: void
     .cfi_startproc
     movq	%rsi, (%rdi)
     retq
