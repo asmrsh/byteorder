@@ -1,0 +1,56 @@
+"""Translate freestanding LLVM assembly for GNU as."""
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+
+def strip_debug(source: str) -> str:
+    # Keep CFI for stack walking. The original LLVM output retains its DWARF.
+    lines = []
+    debug_section = False
+    for line in source.splitlines():
+        directive = line.lstrip()
+        if re.match(r'\.section\s+', directive):
+            section = directive.split(None, 1)[1].split(",", 1)[0].strip('"')
+            debug_section = section.startswith(".debug_")
+        if directive.startswith(".ident"):
+            debug_section = False
+        if not debug_section and not re.match(r'\.(?:loc\s|file\s+\d+\s)', directive):
+            lines.append(line.rstrip())
+    return "\n".join(lines) + "\n"
+
+
+def undefined_symbols(source: str) -> set[str]:
+    with tempfile.TemporaryDirectory(prefix="asmr-import-") as tmp:
+        obj = pathlib.Path(tmp) / "kernel.o"
+        subprocess.run(
+            ["as", "--fatal-warnings", "-o", str(obj), "-"],
+            input=source, text=True, check=True,
+        )
+        output = subprocess.check_output(["nm", "-u", str(obj)], text=True)
+    return {line.split()[-1] for line in output.splitlines() if line.strip()}
+
+
+def main() -> None:
+    package, raw, destination = sys.argv[1:]
+    source = strip_debug(pathlib.Path(raw).read_text())
+    source = re.sub(
+        r"^[ \t]*\.prefalign[ \t]+(\d+),[ \t]*\.L\w+,[ \t]*nop[ \t]*$",
+        r"\t.p2align\t\1", source, flags=re.MULTILINE,
+    )
+    source = re.sub(r"^\t", "    ", source, flags=re.MULTILINE)
+    remaining = undefined_symbols(source) - {"_GLOBAL_OFFSET_TABLE_"}
+    if remaining:
+        raise SystemExit(f"{package}: unresolved symbols {sorted(remaining)}")
+    header = (
+        f"# Generated from reference/ with tools/export.sh.\n"
+        "# The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.\n"
+        "# SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)\n"
+    )
+    pathlib.Path(destination).write_text(header + source)
+
+
+if __name__ == "__main__":
+    main()

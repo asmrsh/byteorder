@@ -1,0 +1,15 @@
+[package]
+name = "byteorder"
+version = "0.1.0"
+kind = "lib"
+arch = ["x86_64"]
+os = ["linux"]
+abi = "sysv"
+assembler = "gas"
+symbol_prefix = "byteorder_"
+description = "Fixed-width big- and little-endian byte conversions"
+license = "Unlicense OR MIT"
+
+repository = "https://github.com/asmrsh/byteorder"
+
+[dependencies]

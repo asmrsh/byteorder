@@ -1,0 +1,22 @@
+[package]
+name = "byteorder-reference"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "reference/lib.rs"
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "verify-byteorder"
+path = "reference/verify.rs"
+
+[dependencies]
+byteorder = { git = "https://github.com/BurntSushi/byteorder.git", rev = "26fab7072f690578170fec7dc1563d8a7b0e15a6", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
