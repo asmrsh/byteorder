@@ -17,3 +17,5 @@ repository = "https://github.com/asmrsh/byteorder"
 [reuse]
 code_fingerprints = true
 split_local_sections = true
+split_unwind_frames = true
+bundle = true
