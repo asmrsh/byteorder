@@ -1,5 +1,5 @@
-#ifndef BYTEORDER_H
-#define BYTEORDER_H
+#ifndef ASMR_BYTEORDER_H
+#define ASMR_BYTEORDER_H
 #include <stdint.h>
 
 #ifdef __cplusplus
