@@ -1,0 +1,14 @@
+# Start an independently linkable, aligned ELF function section.
+.macro bo_function name
+    .section .text.\name,"ax",@progbits
+    .p2align 4
+    .type \name,@function
+.endm
+
+# Close the leaf function and its unwind record.
+.macro bo_return name, end
+    retq
+\end:
+    .size \name, \end-\name
+    .cfi_endproc
+.endm

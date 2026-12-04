@@ -18,7 +18,7 @@ asmr build --release
 
 The build consumes the checked-in assembly. The check script uses ASFF 0.6.3 or later and compares every exported entry against the pinned Rust dependency in [Cargo.lock](Cargo.lock). Use `ASMR` and `ASFF` to select local executables.
 
-Run `./tools/export.sh` to regenerate [`src/byteorder.s`](src/byteorder.s) from [`reference/lib.rs`](reference/lib.rs). The baseline uses rustc 1.100.0, LLVM 23.1.5, opt-level 3, fat LTO and the generic x86-64 target. Raw compiler assembly is saved as `.work/llvm/*.s.raw`. Run `asmr api src` to inspect the public register contracts.
+Run `./tools/export.sh` to regenerate [`src/byteorder.s`](src/byteorder.s) from [`reference/lib.rs`](reference/lib.rs). The baseline uses rustc 1.100.0, LLVM 23.1.5, opt-level 3, fat LTO and the generic x86-64 target. Export uses [gas-macro](https://github.com/asmrsh/gas-macros) to factor repeated ELF and unwind directives. Select the CLI with `GAS_MACRO`. Raw compiler assembly is saved as `.work/llvm/*.s.raw`. Run `asmr api src` to inspect the public register contracts.
 
 ## Release
 
