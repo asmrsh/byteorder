@@ -1,5 +1,9 @@
 # byteorder
 
+<!-- readmeter:views -->
+![README](https://github.com/LIghtJUNction/gh-readmeter/releases/download/portfolio-readmeters/repo-1483952019.gif)![README views (estimated)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FLIghtJUNction%2Fgh-readmeter%2Freleases%2Fassets%2F872186766&query=%24.download_count&label=README%20%E6%9F%A5%E7%9C%8B%E6%AC%A1%E6%95%B0%EF%BC%88%E4%BC%B0%E7%AE%97%EF%BC%89&style=flat-square&labelColor=24292f&color=087f70)
+<!-- /readmeter:views -->
+
 Unaligned 16-, 32- and 64-bit reads and writes in either byte order. Linux x86-64 SysV static library for ASMR from [upstream Rust source](https://github.com/BurntSushi/byteorder/tree/26fab7072f690578170fec7dc1563d8a7b0e15a6) (1.5.1).
 
 Each pointer must cover the width of the integer in accessible bytes. C declarations are in [`include/byteorder/byteorder.h`](include/byteorder/byteorder.h). In GNU assembly, include `byteorder/api.inc`.
